@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login</title>
+</head>
+<body>
+    <div>
+        <p id = "Name"></p>
+        <P id = "Num"></P>
+    </div>
+    <hr/>
+    <div>
+        <button type = "button" onclick = "ListAvailable();">List Available Tutors</button>
+        <button type = "button" onclick = "View();">View</button>
+        <button type = "button" onclick = "Cancel();">Cancel</button>
+        <button type = "button" onclick = "Book();">Book</button>
+        <button type = "button" onclick = "LogOut();">Log Out</button>
+    </div>
+<hr/>
+    <div id = "Output">
+
+    </div>
+
+    <script>
+
+
+        let GivenName = sessionStorage.getItem('Name');
+        let GivenNum = sessionStorage.getItem('Num');
+
+        document.getElementById("Name").innerHTML = GivenName;
+        document.getElementById("Num").innerHTML = GivenNum;
+
+
+        function view()
+        {
+            const output = document.getElementById("Output");
+            const studentName = document.getElementById("Name").value;
+            const StudentNum = document.getElementById("ID Number").value;
+
+
+
+
+            let url = ''
+
+        }
+
+        function Cancel()
+        {
+
+        }
+
+        function Book()
+        {
+
+        }
+
+        function LogOut()
+        {
+            sessionStorage.setItem('Name', "");
+            sessionStorage.setItem('Num', "");
+            window.location.href = "LoginStart.html";
+        }
+
+
+    </script>
+</body>
+</html>

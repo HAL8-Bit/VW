@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tutor Login</title>
+</head>
+<body>
+<div>
+    <p id = Name></p>
+    <P id = Num></P>
+</div>
+<hr/>
+<div>
+    <button type = "button" onclick = "View();">View</button>
+    <button type = "button" onclick = "Block();">Block</button>
+    <button type = "button" onclick = "Unblock();">Unblock</button>
+    <button type = "button" onclick = "LogOut();">Log Out</button>
+</div>
+
+<hr/>
+
+<div id = "Output">
+
+</div>
+
+
+<script>
+
+
+    let GivenName = sessionStorage.getItem('Name');
+    let GivenNum = sessionStorage.getItem('Num');
+
+    document.getElementById("Name").innerHTML = GivenName;
+    document.getElementById("Num").innerHTML = GivenNum;
+
+
+    function view()
+    {
+
+    }
+
+    function Block()
+    {
+
+    }
+
+    function Unblock()
+    {
+
+    }
+
+
+    function LogOut()
+    {
+        sessionStorage.setItem('Name', "");
+        sessionStorage.setItem('Num', "");
+        window.location.href = "LoginStart.html";
+
+    }
+
+
+</script>
+</body>
+</html>
