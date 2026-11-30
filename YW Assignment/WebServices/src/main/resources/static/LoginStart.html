@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>
+    <input type = "text" id = "Name" placeholder="Username"/>
+    <input type ="text" id="ID Number"  placeholder="ID Number"/>
+</div>
+<hr/>
+<div>
+    <button type = "button" onclick = "Login();">Login</button>
+    <button type = "button" onclick = "generateStudent();">Get Student Credentials</button>
+</div>
+
+<div id = "output">
+</div>
+
+
+
+<script language = "javascript">
+    function Login()
+    {
+        const output = document.getElementById("Output");
+        const InputName = document.getElementById("Name").value;
+        const InputNum = document.getElementById("ID Number").value;
+
+            if(InputName == "" || InputNum == "")
+            {
+                window.alert("Error one or more fields empty!")
+            }
+            else
+            {
+                sessionStorage.setItem('Name', InputName);
+                sessionStorage.setItem('Num', InputNum);
+
+                window.location.href = "LoginPageTutor.html";
+            }
+
+    }
+
+    function generateStudent()
+    {
+
+        const output = document.getElementById("Output");
+        let url = 'https://pmaier.eu.pythonanywhere.com/plt/random-matric
+
+        fetch(url).
+            then(response => response.json()).
+
+
+
+            let MatricNum = response.matric
+            let MatricNum = JSON.matric
+           //Usure which above implementation will return the correct value
+
+            let url = 'https://pmaier.eu.pythonanywhere.com/plt/pupil/'+encodeURComponent(MatricNum)
+            fetch(url).
+                then(response => response.json()).
+                then(data => output.innerHTML = JSON.strinify(data))
+                catch(error => output.innerHTML = error);
+    }
+
+
+</script>
+
+</body>
+</html>

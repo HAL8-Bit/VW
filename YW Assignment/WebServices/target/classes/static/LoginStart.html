@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>
+    <input type = "text" id = "Name" placeholder="Username"/>
+    <input type ="text" id="ID Number"  placeholder="ID Number"/>
+</div>
+<hr/>
+<div>
+    <button type = "button" onclick = "Login();">Login</button>
+</div>
+
+
+
+<script language = "javascript">
+    function Login()
+    {
+        const output = document.getElementById("Output");
+        const InputName = document.getElementById("Name").value;
+        const InputNum = document.getElementById("ID Number").value;
+
+            if(InputName == "" || InputNum == "")
+            {
+                window.alert("Error one or more fields empty!")
+            }
+            else
+            {
+                sessionStorage.setItem('Name', InputName);
+                sessionStorage.setItem('Num', InputNum);
+
+                window.location.href = "LoginPageTutor.html";
+            }
+
+
+
+
+    }
+
+
+</script>
+
+</body>
+</html>
