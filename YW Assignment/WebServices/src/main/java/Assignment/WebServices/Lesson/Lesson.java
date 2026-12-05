@@ -1,20 +1,38 @@
 package Assignment.WebServices.Lesson;
 
-import java.time.LocalDateTime;
 
 public class Lesson
 {
-    private LocalDateTime date;
 
-    public void newLesson(LocalDateTime lDate)
+
+    private int dayOfWeek;
+    private int hour;
+    private int isHalfPast;
+
+
+    public Lesson(int newDay, int newHour, int newHalfPast)
     {
-        date = lDate;
+        dayOfWeek = newDay;
+        hour = newHour;
+        isHalfPast = newHalfPast;
     }
 
-    public LocalDateTime getDate()
+    public int getDayOfWeek()
     {
-        return date;
+        return dayOfWeek;
     }
+
+    public int getHour()
+    {
+        return hour;
+    }
+
+    public int getHalfPast()
+    {
+        return isHalfPast;
+    }
+
+
 }
 
 

@@ -1,6 +1,8 @@
 package Assignment.WebServices.Tutor;
 
 
+import Assignment.WebServices.Lesson.Lesson;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -10,13 +12,14 @@ public class Tutor
 {
 
 
-    private static String name;
-    private static String idNum;
+    private  String name;
+    private  int idNum;
+    private String password;
     private HashMap<String, Integer> InstrumentGrade =  new HashMap<>();
-    private List<LocalDateTime> blockedTimes = new ArrayList<>();
+    private List<Lesson> blockedTimes = new ArrayList<>();
 
 
-    public Tutor(String newName, String newId)
+    public Tutor(String newName, int newId)
     {
         name = newName;
         idNum = newId;
@@ -32,17 +35,32 @@ public class Tutor
         return InstrumentGrade;
     }
 
-    public void setBlockedTimes( LocalDateTime tiToBl)
+    public void setBlockedTimes(Lesson tiToBl)
     {
+        for (Lesson i : blockedTimes)
+        {
+            if (i == tiToBl )
+            {
+
+                break;
+            }
+        }
         blockedTimes.add(tiToBl);
     }
 
-    public void unBlockTimes(LocalDateTime tiToUnbl)
+    public void unBlockTimes(Lesson tiToUnbl)
     {
+        for (Lesson i : blockedTimes)
+        {
+            if (i == tiToUnbl)
+            {
+                break;
+            }
+        }
         blockedTimes.remove(tiToUnbl);
     }
 
-    public List<LocalDateTime> getBlockedTimes()
+    public List<Lesson> getBlockedTimes()
     {
         return blockedTimes;
     }
@@ -51,8 +69,18 @@ public class Tutor
     {
         return name;
     }
-    public String getIdNum()
+    public int getIdNum()
     {
         return idNum;
+    }
+
+    public String getPassword()
+    {
+        return password;
+    }
+
+    public  void setPassword(String nPassword)
+    {
+        password = nPassword;
     }
 }

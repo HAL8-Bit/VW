@@ -6,23 +6,82 @@
 </head>
 <body>
     <div>
-        <p id = "Name"></p>
-        <P id = "Num"></P>
+        <p id="Name"></p>
+        <P id="Num"></P>
     </div>
     <hr/>
     <div>
-        <button type = "button" onclick = "ListAvailable();">List Available Tutors</button>
-        <button type = "button" onclick = "View();">View</button>
-        <button type = "button" onclick = "Cancel();">Cancel</button>
-        <button type = "button" onclick = "Book();">Book</button>
-        <button type = "button" onclick = "LogOut();">Log Out</button>
+        <button type="button" onclick="View();">View</button>
+        <button type="button" onclick="LogOut();">LogOut</button>
     </div>
-<hr/>
-    <div id = "Output">
+
+
+    <hr/>
+
+    <div>
+        <input type="text" id="Instrument" placeholder="Instrument"/>
+        <input type="text" id="Grade"  placeholder="Grade"/>
+    </div>
+
+    <div>
+        <button type="button" onclick="ListAvailable();">List Available Tutors</button>
+    </div>
+
+
+    <div>
+        <label for ="Day">Day</label>
+
+        <select name="Day" id="Day">
+            <option value = 1 >Mon</option>
+            <option value = 2>Tue</option>
+            <option value = 3>Wed</option>
+            <option value = 4>Thu</option>
+            <option value = 5>Fri</option>
+            <option value = 6>Sat</option>
+        </select>
+
+        <label for ="Time">Time</label>
+        <select name="Time" id="Time">
+            <option value = 9 >9</option>
+            <option value = 10 >10</option>
+            <option value = 11 >11</option>
+            <option value = 12 >12</option>
+            <option value = 13 >13</option>
+            <option value = 14 >14</option>
+            <option value = 15 >15</option>
+            <option value = 16 >16</option>
+            <option value = 17 >17</option>
+            <option value = 18 >18</option>
+            <option value = 19 >19</option>
+        </select>
+
+        <label for ="halfPast">Half Past?</label>
+        <select name="Half Past?" id="halfPast">
+            <option value = 00 >00</option>
+            <option value = 30 >30</option>
+
+        </select>
+    </div>
+
+    <hr/>
+
+    <div>
+        <input type="text" id="Tutor" placeholder="Tutor"/>
+        <input type="text" id="IDNumber" placeholder="ID Number"/>
+    </div>
+
+
+    <div>
+        <button type="button" onclick="Cancel();">Cancel</button>
+        <button type="button" onclick="Book();">Book</button>
+    </div>
+    <hr/>
+
+    <div id="output">
 
     </div>
 
-    <script>
+    <script language="JavaScript">
 
 
         let GivenName = sessionStorage.getItem('Name');
@@ -32,26 +91,159 @@
         document.getElementById("Num").innerHTML = GivenNum;
 
 
-        function view()
+        function View()
         {
             const output = document.getElementById("Output");
-            const studentName = document.getElementById("Name").value;
-            const StudentNum = document.getElementById("ID Number").value;
+            const studentName = GivenName;
+            const studentNum = GivenNum;
 
 
 
 
-            let url = ''
+            const url = 'http://localhost:8080/ViewStudent/'
+            + encodeURIComponent(studentName)
+            + '/'
+            + encodeURIComponent(studentNum);
+
+            fetch(url)
+            .then(response => response.json())
+                .then(data => {
+                console.log(data);
+                output.textContent = JSON.stringify(data);
+                })
+                .catch(error => console.error(error));
+
+
 
         }
 
         function Cancel()
         {
+            const studentName = GivenName;
+            const studentNum = GivenNum;
+
+
+            const day = document.getElementById("Day").value;
+            const hour = document.getElementById("Time").value;
+            const halfPast = document.getElementById("halfPast").value;
+
+             const tutorName = document.getElementById("Tutor").value;
+            const tutorNum = document.getElementById("IDNumber").value;
+
+            const url = 'http://localhost:8080/Cancel/'
+            + encodeURIComponent(studentName)
+            + '/'
+            + encodeURIComponent(studentNum)
+            + '/'
+            + encodeURIComponent(day)
+            + '/'
+            + encodeURIComponent(hour)
+            + '/'
+            + encodeURIComponent(halfPast)
+            + '/'
+            + encodeURIComponent(tutorName)
+            + '/'
+            + encodeURIComponent(tutorNum);
+
+            fetch(url)
+                .then(response => {
+                console.log("HTTP status:", response.status);
+                return response.text();
+                })
+                .then(data => {
+                console.log("Response body:", data);
+
+                if (data.trim() === "true") {
+                     window.alert("Lesson Cancelled!")
+                }
+                else {
+                window.alert("Invalid Selection")
+                }
+                })
+                .catch(error => {
+                console.error("Login failed:", error);
+                });
+
+
 
         }
 
         function Book()
         {
+            const studentName = GivenName;
+            const studentNum = GivenNum;
+
+
+
+
+
+            const day = document.getElementById("Day").value;
+            const hour = document.getElementById("Time").value;
+            const halfPast = document.getElementById("halfPast").value;
+
+            const tutorName = document.getElementById("Tutor").value;
+            const tutorNum = document.getElementById("IDNumber").value;
+
+
+            const url = 'http://localhost:8080/ADD/'
+            + encodeURIComponent(studentName)
+            + '/'
+            + encodeURIComponent(studentNum)
+            + '/'
+            + encodeURIComponent(day)
+            + '/'
+            + encodeURIComponent(hour)
+            + '/'
+            + encodeURIComponent(halfPast)
+            + '/'
+            + encodeURIComponent(tutorName)
+            + '/'
+            + encodeURIComponent(tutorNum);
+
+            fetch(url)
+            .then(response => {
+                console.log("HTTP status:", response.status);
+                return response.text();
+                })
+                .then(data => {
+                console.log("Response body:", data);
+
+                if (data.trim() === "true") {
+                    window.alert("Lesson Booked!")
+                }
+                else {
+                window.alert("Invalid Selection")
+                }
+                })
+                .catch(error => {
+                console.error("Login failed:", error);
+                });
+        }
+
+
+        function ListAvailable()
+        {
+            const in_val = document.getElementById("Instrument").value;
+            const grade_val = document.getElementById("Grade").value;
+
+            const output = document.getElementById("output");
+
+            const url = 'http://localhost:8080/List/'
+            + encodeURIComponent(in_val)
+            + '/'
+            + encodeURIComponent(grade_val);
+
+
+            let listTutors;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                console.log(data);
+                output.textContent = JSON.stringify(data);
+                })
+                .catch(error => console.error(error));
+
 
         }
 

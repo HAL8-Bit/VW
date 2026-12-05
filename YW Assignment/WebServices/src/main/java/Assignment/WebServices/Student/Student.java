@@ -5,11 +5,17 @@ import java.util.HashMap;
 public class Student
 {
 
-    private static String name;
-    private static int matric;
+    private String name;
+    private  int matric;
     private HashMap<String, Integer> instruments =  new HashMap<>();
     private int age;
 
+
+    public Student(String newName, int matricNum)
+    {
+        name = newName;
+        matric = matricNum;
+    }
 
 
     public void addInstrumentGrade(String instrumentName, int grade)
@@ -17,7 +23,7 @@ public class Student
         instruments.put(instrumentName, grade);
     }
 
-    public static int getMatric()
+    public int getMatric()
     {
         return matric;
     }
@@ -27,12 +33,17 @@ public class Student
         return age;
     }
 
+    public void setAge(int newAge)
+    {
+        age = newAge;
+    }
+
     public HashMap<String, Integer> getInstruments()
     {
         return instruments;
     }
 
-    public static String getName() {
+    public String getName() {
         return name;
     }
 }

@@ -12,9 +12,51 @@
 <hr/>
 <div>
     <button type = "button" onclick = "View();">View</button>
+    <button type = "button" onclick = "LogOut();">LogOut</button>
+</div>
+
+<hr/>
+
+<div>
+    <label for ="Day">Day</label>
+
+    <select name="Day" id="Day">
+        <option value = 1 >Mon</option>
+        <option value = 2>Tue</option>
+        <option value = 3>Wed</option>
+        <option value = 4>Thu</option>
+        <option value = 5>Fri</option>
+        <option value = 6>Sat</option>
+    </select>
+
+    <label for ="Time">Time</label>
+    <select name="Time" id="Time">
+        <option value = 9 >9</option>
+        <option value = 10 >10</option>
+        <option value = 11 >11</option>
+        <option value = 12 >12</option>
+        <option value = 13 >13</option>
+        <option value = 14 >14</option>
+        <option value = 15 >15</option>
+        <option value = 16 >16</option>
+        <option value = 17 >17</option>
+        <option value = 18 >18</option>
+        <option value = 19 >19</option>
+    </select>
+
+    <label for ="halfPast">Half Past?</label>
+    <select name="Half Past?" id="halfPast">
+        <option value = 00 >00</option>
+        <option value = 30 >30</option>
+
+    </select>
+
+</div>
+
+
+<div>
     <button type = "button" onclick = "Block();">Block</button>
     <button type = "button" onclick = "Unblock();">Unblock</button>
-    <button type = "button" onclick = "LogOut();">Log Out</button>
 </div>
 
 <hr/>
@@ -24,7 +66,7 @@
 </div>
 
 
-<script>
+<script language="javaScript">
 
 
     let GivenName = sessionStorage.getItem('Name');
@@ -34,19 +76,110 @@
     document.getElementById("Num").innerHTML = GivenNum;
 
 
-    function view()
+    function View()
     {
 
+        const name_val = GivenName
+        const num_val = GivenNum
+
+        const output = document.getElementById("output");
+
+        let url = 'http://localhost:8080/ViewTutor/'
+        + encodeURIComponent(name_val)
+        + '/'
+        + encodeURIComponent(num_val);
+
+        fetch(url)
+        .then(response => response.json())
+                .then(data => {
+                console.log(data);
+                output.textContent = JSON.stringify(data);
+                })
+                .catch(error => console.error(error));
     }
 
     function Block()
     {
+        let tutorName = GivenName
+        let tutorNum = GivenNum
+
+        const day = document.getElementById("Day").value;
+        const hour = document.getElementById("Time").value;
+        const halfPast = document.getElementById("halfPast").value;
+
+
+        const url = 'http://localhost:8080/Block/'
+        + encodeURIComponent(tutorName)
+        + '/'
+        + encodeURIComponent(tutorNum)
+        + '/'
+        + encodeURIComponent(day)
+        + '/'
+        + encodeURIComponent(hour)
+        + '/'
+        + encodeURIComponent(halfPast);
+
+        fetch(url)
+        .then(response => {
+                console.log("HTTP status:", response.status);
+                return response.text();
+                })
+                .then(data => {
+                console.log("Response body:", data);
+
+                if (data.trim() === "true") {
+                    window.alert("Lesson Blocked!")
+                }
+                else {
+                window.alert("Invalid Selection")
+                }
+                })
+                .catch(error => {
+                console.error("Login failed:", error);
+                });
+
 
     }
 
     function Unblock()
     {
+        const tutorName = GivenName
+        const tutorNum = GivenNum
 
+
+        const day = document.getElementById("Day").value;
+        const hour = document.getElementById("Time").value;
+        const halfPast = document.getElementById("halfPast").value;
+
+        const url = 'http://localhost:8080/Unblock/'
+        + encodeURIComponent(tutorName)
+        + '/'
+        + encodeURIComponent(tutorNum)
+        + '/'
+        + encodeURIComponent(day)
+        + '/'
+        + encodeURIComponent(hour)
+        + '/'
+        + encodeURIComponent(halfPast);
+
+        fetch(url)
+        .then(response => {
+                console.log("HTTP status:", response.status);
+                return response.text();
+                })
+                .then(data => {
+                console.log("Response body:", data);
+
+                if (data.trim() === "true") {
+                    window.alert("Lesson Unblocked!")
+                }
+                else {
+                window.alert("Invalid Selection")
+                }
+                })
+                .catch(error => {
+                console.error("Login failed:", error);
+                });
     }
 
 

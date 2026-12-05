@@ -6,17 +6,23 @@
 </head>
 <body>
 <div>
-    <input type = "text" id = "Name" placeholder="Username"/>
-    <input type ="text" id="ID Number"  placeholder="ID Number"/>
+    <input type="text" id="Name" placeholder="Username"/>
+    <input type="text" id="ID Number" placeholder="ID Number"/>
+    <input type="text" id="Password" placeholder="Password"/>
 </div>
 <hr/>
 <div>
-    <button type = "button" onclick = "Login();">Login</button>
+    <button type="button" onclick="generateStudent();">Get Student Credentials</button>
+    <button type="button" onclick="LoginStudent();">Login Student</button>
+    <button type="button" onclick="LoginTutor();">Login Tutor</button>
+</div>
+
+<div id="output">
 </div>
 
 
 
-<script language = "javascript">
+<script language="javascript">
     function Login()
     {
         const output = document.getElementById("Output");
@@ -33,13 +39,129 @@
                 sessionStorage.setItem('Num', InputNum);
 
                 window.location.href = "LoginPageTutor.html";
+                console.log('Test')
             }
 
+    }
+
+    function generateStudent()
+    {
+
+        const output = document.getElementById("output");
+        let url1 = 'https://pmaier.eu.pythonanywhere.com/plt/random-matric';
+
+        let RandNum;
+
+         let num;
+
+        fetch(url1)
+            .then(response => response.json())
+            .then(data => {
+            RandNum = data;
+            num = RandNum.matric;
+
+                console.log(RandNum);
+                console.log(num);
+
+
+           let url2 = 'https://pmaier.eu.pythonanywhere.com/plt/pupil/'
+            + encodeURIComponent(num);
+
+            return fetch(url2);
+            })
+                .then(response => response.json())
+                .then(data => {
+                console.log(data);
+                output.textContent = JSON.stringify(data);
+                })
+                .catch(error => console.error(error));
+    }
+
+
+    function LoginStudent()
+    {
+        const name_val = document.getElementById("Name").value;
+        const num_val = document.getElementById("ID Number").value;
+
+
+        const url = 'http://localhost:8080/LoginStudent/'
+        + encodeURIComponent(name_val)
+        + '/'
+        + String(num_val).padStart(4, '0');
+
+        console.log("Request URL:", url);
+
+        fetch(url)
+        .then(response => {
+        console.log("HTTP status:", response.status);
+        return response.text();
+        })
+        .then(data => {
+        console.log("Response body:", data);
+
+        if (data.trim() === "true") {
+            sessionStorage.setItem('Name', name_val);
+            sessionStorage.setItem('Num', num_val);
+
+            window.location.href = "LoginPageStudent.html";
+        }
+        })
+        .catch(error => {
+        console.error("Login failed:", error);
+        });
+    }
+
+
+
+
+
+    function LoginTutor()
+    {
+
+        const name_val = document.getElementById("Name").value;
+        const num_val = document.getElementById("ID Number").value;
+        const pass_val = document.getElementById("Password").value;
+
+        if (pass_val != "")
+        {
+
+
+            const url = 'http://localhost:8080/LoginTutor/'
+            + encodeURIComponent(name_val)
+            + '/'
+            + String(num_val).padStart(4, '0')
+            + '/'
+            + encodeURIComponent(pass_val);
+
+            console.log("Request URL:", url);
+
+            fetch(url)
+            .then(response => {
+            console.log("HTTP status:", response.status);
+            return response.text();
+            })
+            .then(data => {
+            console.log("Response body:", data);
+
+            if (data.trim() === "true") {
+                sessionStorage.setItem('Name', name_val);
+                sessionStorage.setItem('Num', num_val);
+
+                window.location.href = "LoginPageTutor.html";
+            }
+            })
+            .catch(error => {
+            console.error("Login failed:", error);
+            });
+
+        } else
+        {
+            window.alert("Password Empty")
+        }
 
 
 
     }
-
 
 </script>
 

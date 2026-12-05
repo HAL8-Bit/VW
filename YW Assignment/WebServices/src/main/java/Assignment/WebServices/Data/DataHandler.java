@@ -1,21 +1,28 @@
 package Assignment.WebServices.Data;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
-import java.time.LocalDateTime;
+import java.util.*;
+
+
 
 import Assignment.WebServices.Lesson.Lesson;
 import Assignment.WebServices.Student.Student;
 import Assignment.WebServices.Tutor.Tutor;
-//import org.springframework.sterotype.Component;
+import org.springframework.stereotype.Component;
 
 
-//@Component
+
+@Component
 public class DataHandler implements DataHandlerInterface
 {
+
+    public DataHandler()
+    {
+
+    }
+
     private ArrayList<Tutor> Tutors = new ArrayList<>();
+
+    private ArrayList<Student> Students = new ArrayList<>();
 
     private Map<Lesson, Map.Entry<Student, Tutor>> LessonBLock = new HashMap<Lesson, Map.Entry<Student, Tutor>>();
 
@@ -25,13 +32,45 @@ public class DataHandler implements DataHandlerInterface
         Tutors.add(tutor);
     }
 
+    public void addStudent(Student student)
+    {
+        Students.add(student);
+    }
+
     public void  addLesson(Lesson lesson, Student student, Tutor tutor)
     {
         LessonBLock.put(lesson, Map.entry(student, tutor));
     }
 
-    public boolean isLessonAvailable(Student student, Tutor tutor, LocalDateTime lessonTime)
+    //public Tutor getTutor(Lesson lesson, Student student)
+    //{
+
+       //HashMap<Student, Tutor> StuTut = (HashMap<Student, Tutor>) LessonBLock.get(lesson);
+
+       //for ( Student s : StuTut.keySet())
+       //{
+       //    if (student.equals(s))
+        //   {
+        //       return StuTut.get(s);
+       //    }
+       //}
+
+    //    Map.Entry<Student, Tutor> entry = LessonBLock.get(lesson);
+
+    //    return entry.getValue();
+    //}
+
+    public void removeLesson(Lesson lesson, Student student, Tutor tutor)
     {
+        LessonBLock.remove(lesson, Map.entry(student, tutor));
+    }
+
+    public boolean isLessonAvailable(Student student, Tutor tutor, Lesson lessonTime)
+    {
+        if((lessonTime.getDayOfWeek() <=5  && (lessonTime.getHour() <16 || lessonTime.getHour() >20 ))   || (lessonTime.getDayOfWeek() == 6 && (lessonTime.getHour() <9 || lessonTime.getHour() >20 ))        )
+        {
+            return  false;
+        }
 
         if (student.getAge() < 16 && (lessonTime.getHour() > 18))
         {
@@ -44,6 +83,8 @@ public class DataHandler implements DataHandlerInterface
             return false;
         }
 
+
+
         for (Lesson i : LessonBLock.keySet())
         {
             for (Map.Entry j: (LessonBLock.values()))
@@ -52,7 +93,7 @@ public class DataHandler implements DataHandlerInterface
                 {
                     return false;
                 }
-                else if (j.getValue().equals(tutor) && i.getDate().equals(lessonTime))
+                else if (j.getValue().equals(tutor) && i.equals(lessonTime))
                 {
                     return false;
                 }
@@ -62,24 +103,31 @@ public class DataHandler implements DataHandlerInterface
         return true;
     }
 
-    public List<String> ListTutors(String instrumentName, int grade)
+    public HashMap<String, Integer> ListTutors(String instrumentName, int grade)
     {
-        List<String> validTutors = new ArrayList<>();
+        HashMap<String,Integer> validTutors = new HashMap<>();
+
 
         if (Tutors.isEmpty())
         {
-            //return error
+            validTutors.put("No tutors available",0);
+
         }
         else
         {
-            for (int i = 0; i <= Tutors.size(); i++)
+            for (int i = 0; i < Tutors.size(); i++)
             {
+                System.out.println(4);
                 Tutor tempTutor = Tutors.get(i);
-                HashMap<> temp = tempTutor.getInstrumentGrade();
+                HashMap<String, Integer> temp = tempTutor.getInstrumentGrade();
                 if (temp.containsKey(instrumentName) && (temp.containsValue(grade) || temp.containsValue(0)))
                 {
-                    validTutors.add(tempTutor.getName());
+                    validTutors.put(tempTutor.getName(), tempTutor.getIdNum());
                 }
+            }
+            if (validTutors.isEmpty())
+            {
+                validTutors.put("No tutors available", 0);
             }
         }
         return validTutors;
@@ -97,5 +145,51 @@ public class DataHandler implements DataHandlerInterface
         {
             return false;
         }
+    }
+
+    public HashMap<Lesson, Tutor> viewLessonsStudent(Student student)
+    {
+        HashMap<Lesson, Tutor> returnedLessons = new HashMap<>();
+
+        for (Lesson l : LessonBLock.keySet())
+        {
+            for(Map.Entry j: (LessonBLock.values()))
+            {
+                if (j.getKey().equals(student))
+                {
+                    returnedLessons.put(l, (Tutor) j.getValue());
+                }
+            }
+        }
+        return returnedLessons;
+    }
+
+
+
+    public HashMap<Lesson, Student> viewLessonsTutor(Tutor tutor)
+    {
+        HashMap<Lesson, Student> returnedLessons = new HashMap<>();
+
+        for (Lesson l : LessonBLock.keySet())
+        {
+            for(Map.Entry j: (LessonBLock.values()))
+            {
+                if (j.getValue().equals(tutor))
+                {
+                    returnedLessons.put(l, (Student) j.getKey());
+                }
+            }
+        }
+        return returnedLessons;
+    }
+
+    public ArrayList<Tutor> getTutorsList()
+    {
+        return Tutors;
+    }
+
+    public ArrayList<Student> getStudentsList()
+    {
+        return Students;
     }
 }
